@@ -1,0 +1,19 @@
+{
+    "intelephense.environment.phpVersion": "8.2.12",
+    "intelephense.files.exclude": [
+        "**/.git/**",
+        "**/node_modules/**",
+        "**/vendor/**/{Tests,tests}/**",
+        "**/vendor/**/vendor/**",
+        "**/pertemuan2/**",
+        "**/pertemuan3/**",
+        "**/pertemuan4/**",
+        "**/pertemuan5/**",
+        "**/pertemuan6/**",
+        "**/pertemuan7/**",
+        "**/pertemuan9/**",
+        "**/pertemuan10/**",
+        "**/pertemuan11/**"
+    ]
+}
+

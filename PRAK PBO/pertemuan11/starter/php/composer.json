@@ -1,0 +1,23 @@
+{
+    "name": "univpancasila/perpustakaan-sesi11",
+    "description": "Praktikum PBO sesi 11 — Informatika UP",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Perpustakaan\\Model\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Perpustakaan\\Tests\\": ""
+        }
+    }
+}
+
