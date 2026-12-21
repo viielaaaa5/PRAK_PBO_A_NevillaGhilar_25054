@@ -1,4 +1,4 @@
-# Laporan Praktikum 07: Relasi Antar Kelas — Komposisi, Agregasi, Asosiasi & UML (Java & PHP)
+# Laporan Praktikum 07: Relasi Antar Kelas — Pemodelan Relasi Objek dan UML
 
 | Keterangan | Detail |
 |---|---|
