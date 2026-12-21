@@ -27,6 +27,10 @@ Implementasi Java berupa proyek Maven di folder `pertemuan11/starter/java/` ([`p
 
 File ini berisi class generik `Repository<T>` yang dapat menyimpan objek bertipe apa pun secara *type-safe* menggunakan kunci hasil fungsi `Function<T, String>`. Method yang diimplementasikan meliputi `simpan(T item)`, `cariById(String id)` yang mengembalikan `Optional<T>`, `cariSemua()` yang mengembalikan salinan tak-berubah (`List.copyOf`), `hapus(String id)`, dan `jumlah()`.
 
+**Kode sebelum perbaikan:**
+
+[Starter `Repository.java`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan11/starter/java/Repository.java)
+
 **Kode setelah perbaikan:**
 
 [Repository.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan11/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/Repository.java)
@@ -34,6 +38,10 @@ File ini berisi class generik `Repository<T>` yang dapat menyimpan objek bertipe
 ### B. File `RepositoryTest.java`
 
 File ini berisi delapan pengujian otomatis menggunakan JUnit (`@BeforeEach`, `@Test`, `@DisplayName`) dengan *assertions* seperti `assertTrue`, `assertFalse`, `assertEquals`, dan `assertThrows`. Pengujian mencakup penyimpanan dan pencarian, pencarian ID kosong, penghapusan, keadaan awal kosong, perlindungan koleksi *immutable*, penimpaan ID yang sama, penghapusan ID tidak ada, serta konsistensi urutan penyimpanan.
+
+**Kode sebelum perbaikan:**
+
+[Starter `RepositoryTest.java`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan11/starter/java/RepositoryTest.java)
 
 **Kode setelah perbaikan:**
 
@@ -55,6 +63,10 @@ File ini berisi `final class Buku` yang bersifat *immutable* menggunakan *constr
 
 File ini merupakan *typed collection* sebagai padanan *generics* di PHP yang mengimplementasikan `IteratorAggregate` (dapat diiterasi dengan `foreach`) dan `Countable` (dapat dihitung dengan `count()`). Method yang tersedia meliputi `simpan`, `cariByIsbn`, `semua`, serta operasi fungsional `filter`, `map`, `jumlahkan`, dan `kelompokkan`.
 
+**Kode sebelum perbaikan:**
+
+[Starter `KoleksiBuku.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan11/starter/php/KoleksiBuku.php)
+
 **Kode setelah perbaikan:**
 
 [`KoleksiBuku.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan11/starter/php/KoleksiBuku.php)
@@ -62,6 +74,10 @@ File ini merupakan *typed collection* sebagai padanan *generics* di PHP yang men
 ### C. File `KoleksiBukuTest.php`
 
 File ini berisi sepuluh pengujian otomatis PHPUnit (17 *assertions*) yang menguji penyimpanan dan pencarian buku, pengembalian `null` untuk ISBN yang tidak ada, koleksi baru kosong, operasi fungsional (`filter`, `jumlahkan`, `map`, `kelompokkan`), penimpaan ISBN yang sama, iterasi `foreach`, serta validasi `TypeError` ketika konstruktor menerima item selain objek `Buku`.
+
+**Kode sebelum perbaikan:**
+
+[Starter `KoleksiBukuTest.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan11/starter/php/KoleksiBukuTest.php)
 
 **Kode setelah perbaikan:**
 
@@ -81,11 +97,13 @@ Hasil pengujian: `Tests run: 8, Failures: 0, Errors: 0, Skipped: 0`.
 
 **Sebelum perbaikan**
 
-![Output Java sebelum perbaikan](screenshots/java-before.png)
+![Output Java sebelum perbaikan](../../SS%20Sebelum/Java/Pertemuan11.jpeg)
 
 **Sesudah perbaikan**
 
-![Output Java setelah perbaikan](screenshots/java-after.png)
+![Output Java setelah perbaikan (proses build Maven)](../../SS%20Setelah/Java/Pertemuan11/1.jpeg)
+
+![Output Java setelah perbaikan (hasil 8 unit test)](../../SS%20Setelah/Java/Pertemuan11/2.jpeg)
 
 ### B. Eksekusi PHP
 
@@ -99,11 +117,11 @@ Hasil pengujian: `OK (10 tests, 17 assertions)`.
 
 **Sebelum perbaikan**
 
-![Output PHP sebelum perbaikan](screenshots/php-before.png)
+![Output PHP sebelum perbaikan](../../SS%20Sebelum/PHP/Pertemuan11.jpeg)
 
 **Sesudah perbaikan**
 
-![Output PHP setelah perbaikan](screenshots/php-after.png)
+![Output PHP setelah perbaikan](../../SS%20Setelah/PHP/Pertemuan11.jpeg)
 
 ## 5. Kesimpulan
 

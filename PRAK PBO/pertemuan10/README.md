@@ -28,6 +28,10 @@ Implementasi Java berupa proyek Maven di folder `pertemuan10/src/starter/java/` 
 
 Folder ini berisi class abstrak `PerpustakaanException` sebagai induk seluruh exception domain dan empat class turunannya (`AnggotaTidakDitemukanException`, `BatasPinjamTerlampauiException`, `BukuSedangDipinjamException`, dan `BukuTidakDitemukanException`). Setiap exception menyimpan data penyebab kegagalan dalam atribut privat beserta method getter.
 
+**Kode sebelum perbaikan:**
+
+[Starter `exception/`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/Materi%26Code%20Sebelumnya/pertemuan10/starter/java/exception)
+
 **Kode setelah perbaikan:**
 
 [Folder `exception/`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/exception)
@@ -38,11 +42,13 @@ Folder ini berisi class abstrak `PerpustakaanException` sebagai induk seluruh ex
 
 **Kode sebelum perbaikan:**
 
-[LibraryServiceKotor.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/LibraryServiceKotor.java)
+- [Starter `LibraryServiceKotor.java`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan10/starter/java/LibraryServiceKotor.java)
+- [Starter `UjiSebelum.java`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan10/starter/java/UjiSebelum.java)
 
 **Kode setelah perbaikan:**
 
-[LibraryService.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/LibraryService.java)
+- [LibraryServiceKotor.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/LibraryServiceKotor.java)
+- [LibraryService.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/LibraryService.java)
 
 ### C. File `PerpustakaanService.java`
 
@@ -68,6 +74,10 @@ Implementasi PHP menggunakan proyek Composer dengan autoloading PSR-4 di folder 
 
 Folder ini berisi class abstrak `PerpustakaanException` beserta empat turunannya (`AnggotaTidakDitemukanException`, `BatasPinjamTerlampauiException`, `BukuSedangDipinjamException`, dan `BukuTidakDitemukanException`) yang membawa data penyebab kegagalan sesuai padanan Java.
 
+**Kode sebelum perbaikan:**
+
+[Starter `exceptions.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan10/starter/php/exceptions.php)
+
 **Kode setelah perbaikan:**
 
 [`Folder src/Exception/`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Exception)
@@ -78,11 +88,13 @@ Folder ini berisi class abstrak `PerpustakaanException` beserta empat turunannya
 
 **Kode sebelum perbaikan:**
 
-[`LibraryServiceKotor.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Service/LibraryServiceKotor.php)
+- [Starter `LibraryServiceKotor.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan10/starter/php/LibraryServiceKotor.php)
+- [Starter `uji_sebelum.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/blob/main/Materi%26Code%20Sebelumnya/pertemuan10/starter/php/uji_sebelum.php)
 
 **Kode setelah perbaikan:**
 
-[`LibraryService.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Service/LibraryService.php)
+- [`LibraryServiceKotor.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Service/LibraryServiceKotor.php)
+- [`LibraryService.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Service/LibraryService.php)
 
 ### C. File `Main.php`
 
@@ -96,23 +108,21 @@ File ini menjalankan tujuh skenario percobaan peminjaman (berhasil, buku habis, 
 
 ### A. Eksekusi Java
 
-**Sebelum perbaikan**
-
-![Output Java sebelum perbaikan](screenshots/java-before.png)
-
 **Sesudah perbaikan**
 
-![Output Java setelah perbaikan](screenshots/java-after.png)
+![Output Java setelah perbaikan (menu tambah buku & anggota)](../../SS%20Setelah/Java/Pertemuan10/1.jpeg)
+
+![Output Java setelah perbaikan (menu peminjaman buku)](../../SS%20Setelah/Java/Pertemuan10/2.jpeg)
 
 ### B. Eksekusi PHP
 
 **Sebelum perbaikan**
 
-![Output PHP sebelum perbaikan](screenshots/php-before.png)
+![Output PHP sebelum perbaikan](../../SS%20Sebelum/PHP/Pertemuan10.jpeg)
 
 **Sesudah perbaikan**
 
-![Output PHP setelah perbaikan](screenshots/php-after.png)
+![Output PHP setelah perbaikan](../../SS%20Setelah/PHP/Pertemuan10.jpeg)
 
 ## 5. Kesimpulan
 
