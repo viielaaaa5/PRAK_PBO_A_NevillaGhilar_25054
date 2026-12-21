@@ -93,7 +93,8 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sesudah perbaikan**
 
-![Output Java setelah perbaikan](screenshots/java-after.png)
+<img width="972" height="490" alt="p7" src="https://github.com/user-attachments/assets/9fccd9ba-d3fa-482f-aa58-ba668c01999e" />
+
 
 ### B. Eksekusi PHP
 
@@ -103,7 +104,8 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sesudah perbaikan**
 
-![Output PHP setelah perbaikan](screenshots/php-after.png)
+<img width="1068" height="451" alt="Pertemuan7" src="https://github.com/user-attachments/assets/2d5b3f82-c204-4408-ab8b-659a4bad1206" />
+
 
 ### C. Class Diagram UML
 
@@ -115,7 +117,8 @@ Pada diagram UML awal, relasi antara `Koleksi` dan `Bab` keliru digambarkan seba
 
 **Sesudah perbaikan**
 
-![UML setelah perbaikan](screenshots/uml-after.png)
+![Uploading CLASS DIAGRAM.jpg…]()
+
 
 Pada diagram UML setelah perbaikan, seluruh relasi telah disesuaikan dengan kebutuhan sistem:
 
