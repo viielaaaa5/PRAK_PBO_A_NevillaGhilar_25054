@@ -93,7 +93,7 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sesudah perbaikan**
 
-![Output Java setelah perbaikan
+![Output Java setelah perbaikan](screenshots/java-after.png)
 
 ### B. Eksekusi PHP
 
@@ -103,7 +103,29 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sesudah perbaikan**
 
-![Output PHP setelah perbaikan]
+![Output PHP setelah perbaikan](screenshots/php-after.png)
+
+### C. Class Diagram UML
+
+**Sebelum perbaikan**
+
+![UML sebelum perbaikan](screenshots/uml-before.png)
+
+Pada diagram UML awal, relasi antara `Koleksi` dan `Bab` keliru digambarkan sebagai pewarisan (`Koleksi <|-- Bab`), padahal `Bab` bukan sejenis `Koleksi`. Selain itu, class turunan (`Buku`, `Majalah`, `Skripsi`), `Anggota`, `Peminjaman`, `Jurusan`, `Mahasiswa`, enum, dan relasi lintas paket dengan `PerpustakaanService` belum terpetakan.
+
+**Sesudah perbaikan**
+
+![UML setelah perbaikan](screenshots/uml-after.png)
+
+Pada diagram UML setelah perbaikan, seluruh relasi telah disesuaikan dengan kebutuhan sistem:
+
+- **Pewarisan (`<|--`)**: `Buku`, `Majalah`, dan `Skripsi` merupakan turunan dari `Koleksi`.
+- **Komposisi (`*--`)**: `Buku "1" *-- "0..*" Bab : memiliki` (bab hanya ada di dalam buku) dan `Anggota "1" *-- "0..*" Peminjaman : melakukan`.
+- **Agregasi (`o--`)**: `Jurusan "1" o-- "0..*" Mahasiswa : menaungi`, serta `PerpustakaanService` yang mengelola `Koleksi` dan `Anggota`.
+- **Asosiasi (`-->`)**: `Peminjaman "0..*" --> "1" Koleksi : meminjam`, `Koleksi --> "1" StatusKoleksi`, dan `Anggota --> "1" JenisKeanggotaan`.
+- **Dependensi (`..>`)**: `PerpustakaanService ..> Peminjaman : membuat`.
+
+File diagram: [`perpustakaan-kerangka.puml`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan7/src/uml/perpustakaan-kerangka.puml) | [`perpustakaan-class.drawio`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan7/src/uml/perpustakaan-class.drawio)
 
 ## 5. Kesimpulan
 
