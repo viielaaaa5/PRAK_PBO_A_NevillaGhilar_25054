@@ -1,10 +1,10 @@
-# Laporan Praktikum 10: Exception Handling dan Pemrograman Defensif (Java & PHP)
+# Laporan Praktikum 10: Exception Handling dan Pemrograman Defensif
 
 | Keterangan | Detail |
 |---|---|
 | Nama | Nevilla Ghilar Apryanti |
 | NPM | 4525210054 |
-| Kelas | PBO A 2025/2026 |
+| Kelas | PBO A |
 | Mata Kuliah | Pemrograman Berorientasi Objek |
 | Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
 
