@@ -1,4 +1,4 @@
-# Laporan Praktikum 09: Package, Build Tool Maven, dan Dependensi Eksternal (Java)
+# Laporan Praktikum 09: Package, Namespace, dan Build Tool
 
 | Keterangan | Detail |
 |---|---|
