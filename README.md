@@ -1,189 +1,130 @@
-# Laporan Praktikum Sebelum dan Sesudah Perbaikan — PBO A (Nevilla Ghilar Apryanti, 4525210054)
+# Praktikum Pemrograman Berorientasi Objek (PBO A)
+
+| Keterangan | Detail |
+|---|---|
+| Nama | Nevilla Ghilar Apryanti |
+| NPM | 4525210054 |
+| Kelas | PBO A 2025/2026 |
+| Mata Kuliah | Pemrograman Berorientasi Objek |
+| Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
+| Repository | [PRAK_PBO_A_NevillaGhilar_25054](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054) |
+
+---
 
 ## 1. Susunan Folder Repository
 
 ```text
 PRAK_PBO_A_NevillaGhilar_25054/
-├── Materi&Code Sebelumnya/
-│   └── Kumpulan materi dan source code awal
-│
-├── PRAK PBO/
-│   └── Kumpulan file hasil pengerjaan praktikum
-│
-├── SS Sebelum/
-│   └── Dokumentasi kode dan output sebelum perbaikan
-│
-└── SS Setelah/
-    └── Dokumentasi kode dan output setelah perbaikan
+├── Materi&Code Sebelumnya/   # Modul, slide, dan source code starter sebelum perbaikan
+├── PRAK PBO/                 # Hasil pengerjaan, perbaikan kode, dan README tiap pertemuan
+├── SS Sebelum/               # Screenshot kode dan output/error sebelum perbaikan (Java, PHP, UML)
+├── SS Setelah/               # Screenshot hasil eksekusi setelah perbaikan (Java, PHP, UML)
+└── README.md                 # Dokumentasi utama repository
 ```
 
-Folder-folder tersebut memiliki fungsi yang berbeda untuk memudahkan penyimpanan dan pemeriksaan hasil praktikum.
+1. [`Materi&Code Sebelumnya/`](Materi%26Code%20Sebelumnya) berisi materi praktikum serta kerangka kode awal (`starter`) sebelum diperbaiki.
+2. [`PRAK PBO/`](PRAK%20PBO) berisi seluruh hasil pengerjaan praktikum (Java, PHP, UML, Maven, Composer, dan Laravel) beserta laporan `README.md` pada masing-masing pertemuan.
+3. [`SS Sebelum/`](SS%20Sebelum) menyimpan bukti tangkapan layar kondisi awal program sebelum perbaikan.
+4. [`SS Setelah/`](SS%20Setelah) menyimpan bukti tangkapan layar hasil pengujian setelah perbaikan dilakukan.
 
-1. `Materi&Code Sebelumnya/` berisi materi serta source code awal yang dijadikan acuan dalam mengerjakan praktikum.
+---
 
-2. `PRAK PBO/` menjadi tempat penyimpanan file program hasil pengerjaan dan perbaikan selama praktikum berlangsung.
+## 2. Daftar Laporan Praktikum
 
-3. `SS Sebelum/` menyimpan bukti visual berupa screenshot kode dan hasil program pada kondisi awal.
+| Pertemuan | Materi | Laporan & Hasil | Kode Awal (`Materi&Code Sebelumnya`) |
+|---|---|---|---|
+| 1 | Git dan GitHub | [Pertemuan 1](PRAK%20PBO/Pertemuan1/README.md) | — |
+| 2 | Kelas, Objek, dan Enkapsulasi | [Pertemuan 2](PRAK%20PBO/pertemuan2/README.md) | [Starter Pertemuan 2](Materi%26Code%20Sebelumnya/pertemuan2) |
+| 3 | Class `RekeningBank` (Java & PHP) | [Pertemuan 3](PRAK%20PBO/pertemuan3/README.md) | [Starter Pertemuan 3](Materi%26Code%20Sebelumnya/pertemuan3) |
+| 4 | Inheritance | [Pertemuan 4](PRAK%20PBO/pertemuan4/README.md) | [Starter Pertemuan 4](Materi%26Code%20Sebelumnya/pertemuan4) |
+| 5 | Polimorphism | [Pertemuan 5](PRAK%20PBO/pertemuan5/README.md) | [Starter Pertemuan 5](Materi%26Code%20Sebelumnya/pertemuan5) |
+| 6 | Interface, Abstract Class, dan Enum | [Pertemuan 6](PRAK%20PBO/pertemuan6/README.md) | [Starter Pertemuan 6](Materi%26Code%20Sebelumnya/pertemuan6) |
+| 7 | Pemodelan Relasi Objek dan UML | [Pertemuan 7](PRAK%20PBO/pertemuan7/README.md) | [Starter Pertemuan 7](Materi%26Code%20Sebelumnya/pertemuan07) |
+| 9 | Package, Namespace, dan Build Tool | [Pertemuan 9](PRAK%20PBO/pertemuan9/README.md) | [Starter Pertemuan 9](Materi%26Code%20Sebelumnya/pertemuan09) |
+| 10 | Exception Handling dan Pemrograman Defensif | [Pertemuan 10](PRAK%20PBO/pertemuan10/README.md) | [Starter Pertemuan 10](Materi%26Code%20Sebelumnya/pertemuan10) |
+| 11 | Collections, Generics, dan Operasi Fungsional | [Pertemuan 11](PRAK%20PBO/pertemuan11/README.md) | [Starter Pertemuan 11](Materi%26Code%20Sebelumnya/pertemuan11) |
+| 12 | Prinsip SOLID & Design Pattern (Repository, Strategy, Factory, DI) | [Pertemuan 12](PRAK%20PBO/pertemuan12/README.md) | *(Menggunakan `LibraryServiceKotor` di dalam `pertemuan12`)* |
+| 13 | Menelusuri dan Memodifikasi Aplikasi Laravel 13 (REST API) | [Pertemuan 13](PRAK%20PBO/pertemuan13/README.md) | [Starter Pertemuan 13](Materi%26Code%20Sebelumnya/pertemuan13) |
 
-4. `SS Setelah/` menyimpan screenshot setelah kode mengalami perbaikan, sehingga perubahan program dapat dibandingkan dengan kondisi sebelumnya.
+---
 
-## 2. Menjalankan Program Sebelum Perbaikan
+## 3. Panduan Menjalankan Program
 
-Source code awal tersimpan di folder `Materi&Code Sebelumnya/`. Sebelum menjalankan program, buka terminal pada direktori tempat file program berada.
+### A. Java Dasar (Pertemuan 2–7)
 
-### A. Program Java
+Masuk ke folder `java` masing-masing pertemuan, lalu kompilasi ke folder output dan jalankan `Main`:
 
-Pastikan Java Development Kit (JDK) sudah terinstal. Setelah masuk ke folder yang berisi file Java, jalankan perintah berikut:
-
-```bash
-javac *.java
-java Main
-```
-
-Perintah pertama berfungsi untuk menerjemahkan source code Java menjadi file yang dapat dijalankan. Setelah proses kompilasi berhasil, perintah kedua digunakan untuk menjalankan program melalui class `Main`.
-
-### B. Program PHP
-
-Untuk menjalankan program PHP, pastikan PHP sudah terpasang dan dapat digunakan melalui terminal. Masuk ke direktori yang berisi file utama, kemudian jalankan:
-
-```bash
-php main.php
-```
-
-Perintah tersebut akan mengeksekusi program yang terdapat di dalam `main.php`. Jika nama file utama berbeda, gunakan nama file yang sesuai dengan isi folder.
-
-## 3. Menjalankan Program Setelah Perbaikan
-
-File hasil pengerjaan praktikum disimpan di dalam folder `PRAK PBO/`. Proses menjalankan program dilakukan kembali setelah perubahan kode selesai dibuat.
-
-### A. Program Java
-
-Apabila source code menggunakan direktori `src/java/` dan hasil kompilasi disimpan di folder `bin/`, gunakan perintah berikut:
-
-```bash
+```powershell
+# Contoh Pertemuan 2–6 (dari folder pertemuanX)
 javac -d bin src/java/*.java
 java -cp bin Main
+
+# Contoh Pertemuan 7 (dari PRAK PBO\pertemuan7\src\java)
+javac -d out Main.java model\Buku.java model\Jurusan.java service\PerpustakaanService.java
+java -cp out Main
 ```
 
-Penjelasan perintah:
+### B. Java Maven & JUnit (Pertemuan 9–12)
 
-1. `javac -d bin src/java/*.java` digunakan untuk mengompilasi seluruh file Java pada direktori `src/java/` dan menempatkan hasilnya di folder `bin/`.
+Pastikan JDK dan Maven sudah terpasang, lalu masuk ke folder yang memiliki `pom.xml`:
 
-2. `java -cp bin Main` digunakan untuk menjalankan class utama dengan mengambil file hasil kompilasi dari folder `bin/`.
+```powershell
+# Menjalankan aplikasi (Pertemuan 9, 10, 12)
+mvn clean compile exec:java
 
-Pastikan perintah dijalankan dari direktori praktikum yang benar agar lokasi file dapat ditemukan.
-
-### B. Program PHP
-
-Jika file PHP berada di direktori `src/php/`, program dapat dijalankan menggunakan perintah:
-
-```bash
-php src/php/main.php
+# Menjalankan unit test JUnit (Pertemuan 11, 12)
+mvn test
 ```
 
-Perintah tersebut digunakan untuk mengeksekusi file utama PHP setelah kode selesai diperbaiki. Lokasi file perlu disesuaikan apabila susunan direktori yang digunakan berbeda.
+### C. PHP CLI & Composer / PHPUnit (Pertemuan 2–12)
 
-## 4. Dokumentasi Pengujian Program
+```powershell
+# Menjalankan script PHP biasa (contoh Pertemuan 7)
+php "PRAK PBO\pertemuan7\src\php\main.php"
 
-Screenshot digunakan sebagai bukti pengerjaan sekaligus untuk memperlihatkan perbedaan kondisi program sebelum dan setelah perbaikan.
+# Menjalankan proyek Composer (contoh Pertemuan 10 / 12)
+composer install
+php Main.php
 
-| Kondisi | Screenshot yang Dikumpulkan | Kegunaan |
-|---|---|---|
-| Sebelum perbaikan | Source code awal | Memperlihatkan kode yang pertama kali dikerjakan |
-| Sebelum perbaikan | Output atau pesan error | Menunjukkan hasil pengujian awal |
-| Setelah perbaikan | Source code yang telah diperbarui | Memperlihatkan perubahan pada kode |
-| Setelah perbaikan | Output terbaru | Membuktikan hasil pengujian setelah perbaikan |
+# Menjalankan unit test PHPUnit (Pertemuan 11)
+.\vendor\bin\phpunit KoleksiBukuTest.php
+```
 
-Screenshot harus memperlihatkan bagian kode atau keluaran terminal yang relevan. Apabila terjadi error, pesan yang muncul sebaiknya ikut didokumentasikan agar masalah yang ditemukan dapat dijelaskan.
+### D. Laravel 13 REST API & Postman (Pertemuan 13)
 
-Hal-hal yang perlu diperhatikan ketika mengambil screenshot:
+Dari folder `PRAK PBO\pertemuan13\example-app`:
 
-1. Pastikan kode atau output terlihat dengan jelas.
-2. Tampilkan bagian program yang sedang diuji.
-3. Simpan screenshot sesuai dengan kategorinya.
-4. Bandingkan hasil awal dengan hasil setelah perubahan dilakukan.
-5. Gunakan hasil pengujian yang benar-benar diperoleh ketika program dijalankan.
+```powershell
+composer run setup      # jika vendor/ atau .env belum disiapkan
+php artisan migrate --seed
+php artisan serve
+```
 
-## 5. Analisis Perubahan Kode
+Setelah server aktif di `http://127.0.0.1:8000`, endpoint `/api/buku/*`, `/api/anggota/*`, dan `/api/pinjam-buku/*` dapat diuji menggunakan Postman (detail payload dan header tersedia di [README Pertemuan 13](PRAK%20PBO/pertemuan13/README.md)).
 
-Pemeriksaan dilakukan dengan membandingkan source code awal dan source code hasil perbaikan. Tujuannya adalah mengetahui perubahan yang dilakukan serta memastikan program dapat berjalan sesuai dengan fungsi yang diharapkan.
+---
 
-| Bagian yang Diperiksa | Sebelum Perbaikan | Setelah Perbaikan |
-|---|---|---|
-| Penulisan kode | Menggunakan source code awal | Disesuaikan berdasarkan hasil pemeriksaan |
-| Struktur program | Diperiksa untuk menemukan bagian yang perlu diperbaiki | Ditinjau kembali setelah perubahan |
-| Method dan constructor | Diperiksa kesesuaian fungsi dan parameter | Diuji kembali setelah penyesuaian |
-| Validasi input | Diperiksa terhadap masukan yang tidak sesuai | Diuji untuk memastikan penanganannya |
-| Output program | Dicatat dari hasil pengujian awal | Dibandingkan dengan hasil terbaru |
-| Dokumentasi | Disimpan pada folder `SS Sebelum/` | Disimpan pada folder `SS Setelah/` |
+## 4. Dokumentasi & Evaluasi
 
-Hasil analisis setiap pertemuan perlu disesuaikan dengan permasalahan yang benar-benar ditemukan. Jika terdapat kesalahan, jelaskan penyebabnya, bagian kode yang diubah, serta hasil yang diperoleh setelah program diuji kembali.
+| Aspek | Keterangan |
+|---|---|
+| Kode sebelum perbaikan | Disimpan di [`Materi&Code Sebelumnya/`](Materi%26Code%20Sebelumnya) atau kelas `*Kotor` sebagai acuan awal. |
+| Kode setelah perbaikan | Disimpan di [`PRAK PBO/`](PRAK%20PBO) sesuai struktur package/proyek tiap sesi. |
+| Bukti sebelum perbaikan | Disimpan di [`SS Sebelum/`](SS%20Sebelum) (memperlihatkan output awal atau pesan error). |
+| Bukti setelah perbaikan | Disimpan di [`SS Setelah/`](SS%20Setelah) (memperlihatkan hasil eksekusi dan unit test yang berhasil). |
 
-## 6. Evaluasi Source Code
+---
 
-Evaluasi dilakukan untuk memastikan bahwa kode yang telah dikerjakan sesuai dengan materi praktikum dan dapat dijalankan dengan benar.
+## 5. Alur Git dan GitHub
 
-Beberapa aspek yang menjadi bahan pemeriksaan adalah sebagai berikut:
-
-1. **Class dan object**
-
-   Memeriksa penggunaan class sebagai struktur program serta object sebagai hasil pembentukan dari class tersebut.
-
-2. **Atribut dan constructor**
-
-   Memastikan atribut dideklarasikan dengan tepat dan constructor digunakan untuk menginisialisasi object.
-
-3. **Method**
-
-   Memeriksa apakah setiap method telah menjalankan tugas sesuai dengan tujuan program.
-
-4. **Validasi data**
-
-   Menguji respons program terhadap data yang tidak sesuai dengan ketentuan, apabila validasi diperlukan.
-
-5. **Kesesuaian hasil program**
-
-   Membandingkan output dengan logika program untuk memastikan hasil yang ditampilkan sudah benar.
-
-6. **Konsistensi penamaan**
-
-   Memeriksa nama class, variabel, method, dan file agar sesuai dengan ketentuan bahasa pemrograman yang digunakan.
-
-7. **Pengujian ulang**
-
-   Menjalankan program kembali setelah perbaikan untuk memastikan perubahan yang dilakukan tidak menimbulkan kesalahan baru.
-
-Catatan evaluasi sebaiknya ditulis berdasarkan hasil pemeriksaan masing-masing praktikum, bukan hanya berdasarkan perkiraan terhadap source code.
-
-## 7. Penggunaan Git dan GitHub
-
-Git digunakan untuk mencatat perubahan pada file, sedangkan GitHub berfungsi sebagai tempat penyimpanan repository secara daring. Keduanya membantu mengelola source code dan menyimpan hasil pengerjaan praktikum.
-
-Repository: [PRAK_PBO_A_NevillaGhilar_25054](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054)
-
-Perintah Git yang digunakan untuk memperbarui repository adalah:
-
-```bash
+```powershell
 git status
 git add .
-git commit -m "PrakPBO"
+git commit -m "Update laporan praktikum PBO"
 git push -u origin main
 ```
 
-Fungsi dari setiap perintah:
-
-1. `git status` menampilkan kondisi repository dan perubahan file yang belum disimpan ke dalam commit.
-
-2. `git add .` memasukkan perubahan file ke staging area agar siap di-commit.
-
-3. `git commit -m "PrakPBO"` mencatat perubahan ke dalam riwayat repository dengan pesan commit yang sesuai.
-
-4. `git push -u origin main` mengirimkan commit dari branch `main` ke repository GitHub.
-
-Sebelum melakukan push, periksa kembali perubahan yang akan dikirimkan dan pastikan repository lokal menggunakan branch yang benar.
-
-## 8. Kesimpulan
-
-Pengerjaan praktikum PBO A memberikan pemahaman mengenai penyusunan program berbasis objek, pemeriksaan kesalahan pada source code, dan proses pengujian setelah perbaikan. Perbandingan kode serta hasil eksekusi sebelum dan sesudah perbaikan dapat digunakan untuk melihat perubahan yang telah dilakukan.
-
-Selain itu, penggunaan Git dan GitHub membantu proses penyimpanan, pencatatan perubahan, serta pengelolaan file praktikum agar lebih teratur. Dokumentasi yang disusun secara sistematis juga memudahkan proses pemeriksaan dan evaluasi hasil pengerjaan.
+1. `git status` — memeriksa berkas yang berubah atau belum dilacak.
+2. `git add .` — menambahkan perubahan ke staging area.
+3. `git commit -m "..."` — mencatat riwayat perubahan ke repository lokal.
+4. `git push -u origin main` — mengirim commit ke repository GitHub.
