@@ -16,9 +16,14 @@ final class Bab
      *         tuliskan catatannya di bukti-relasi.md.
      */
 
+    public function __construct(
+        public readonly int $nomor,
+        public readonly string $judul,
+    ) {}
+
     public function __toString(): string
     {
-        return 'Bab (TODO 1 belum dikerjakan)';
+        return "Bab {$this->nomor}: {$this->judul}";
     }
 }
 
@@ -33,12 +38,21 @@ final class Buku
         private readonly string $penulis,
         private int $jumlahEksemplar,
     ) {
-        // TODO 2: tolak jumlah eksemplar negatif.
+        if ($jumlahEksemplar < 0) {
+            throw new InvalidArgumentException('Jumlah eksemplar tidak boleh negatif.');
+        }
     }
 
     /** TODO 3: satu-satunya cara Bab lahir. Parameternya nomor dan judul, bukan objek Bab. */
     public function tambahBab(int $nomor, string $judulBab): void
     {
+        if ($nomor <= 0) {
+            throw new InvalidArgumentException('Nomor bab harus lebih dari 0.');
+        }
+        if (trim($judulBab) === '') {
+            throw new InvalidArgumentException('Judul bab tidak boleh kosong.');
+        }
+        $this->bab[] = new Bab($nomor, $judulBab);
     }
 
     /**
@@ -54,7 +68,13 @@ final class Buku
     public function tersedia(): bool { return $this->jumlahEksemplar > 0; }
 
     /** TODO 4 */
-    public function kurangiStok(): void {}
+    public function kurangiStok(): void
+    {
+        if ($this->jumlahEksemplar <= 0) {
+            throw new RuntimeException('Stok eksemplar sudah nol.');
+        }
+        $this->jumlahEksemplar--;
+    }
 
     public function tambahStok(): void { $this->jumlahEksemplar++; }
 
@@ -90,10 +110,24 @@ final class Jurusan
     ) {}
 
     /** TODO 5: terima objek dari luar (agregasi). Jangan menambahkan duplikat. */
-    public function daftarkan(Mahasiswa $m): void {}
+    public function daftarkan(Mahasiswa $m): void
+    {
+        foreach ($this->mahasiswa as $terdaftar) {
+            if ($terdaftar->getNim() === $m->getNim()) {
+                return;
+            }
+        }
+        $this->mahasiswa[] = $m;
+    }
 
     /** TODO 6: lepaskan dari jurusan. Objeknya tetap hidup. */
-    public function keluarkan(Mahasiswa $m): void {}
+    public function keluarkan(Mahasiswa $m): void
+    {
+        $this->mahasiswa = array_values(array_filter(
+            $this->mahasiswa,
+            fn (Mahasiswa $x) => $x->getNim() !== $m->getNim(),
+        ));
+    }
 
     /** @return Mahasiswa[] */
     public function getMahasiswa(): array { return $this->mahasiswa; }

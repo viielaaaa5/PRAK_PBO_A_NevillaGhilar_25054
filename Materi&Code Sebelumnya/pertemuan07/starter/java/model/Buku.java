@@ -22,7 +22,9 @@ public class Buku {
     private final List<Bab> bab = new ArrayList<>();
 
     public Buku(String nomorInduk, String judul, String penulis, int jumlahEksemplar) {
-        // TODO 1: tolak jumlah eksemplar negatif.
+        if (jumlahEksemplar < 0) {
+            throw new IllegalArgumentException("Jumlah eksemplar tidak boleh negatif");
+        }
         this.nomorInduk = nomorInduk;
         this.judul = judul;
         this.penulis = penulis;
@@ -35,6 +37,13 @@ public class Buku {
      *         Kalau Anda menerima objek Bab dari luar, ini menjadi agregasi.
      */
     public void tambahBab(int nomor, String judulBab) {
+        if (nomor <= 0) {
+            throw new IllegalArgumentException("Nomor bab harus lebih dari 0");
+        }
+        if (judulBab == null || judulBab.isBlank()) {
+            throw new IllegalArgumentException("Judul bab tidak boleh kosong");
+        }
+        bab.add(new Bab(nomor, judulBab));
     }
 
     /**
@@ -44,13 +53,17 @@ public class Buku {
      *         percobaan 1, lalu perbaiki. Rasakan bedanya.
      */
     public List<Bab> getBab() {
-        return bab;   // ganti
+        return List.copyOf(bab);
     }
 
     public boolean tersedia() { return jumlahEksemplar > 0; }
 
     /** TODO 4: kurangi stok; tolak bila sudah nol. */
     public void kurangiStok() {
+        if (jumlahEksemplar <= 0) {
+            throw new IllegalStateException("Stok eksemplar sudah nol");
+        }
+        jumlahEksemplar--;
     }
 
     public void tambahStok() { jumlahEksemplar++; }

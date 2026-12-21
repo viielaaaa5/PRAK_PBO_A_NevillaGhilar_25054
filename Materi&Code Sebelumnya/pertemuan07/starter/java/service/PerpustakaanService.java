@@ -1,5 +1,7 @@
 package service;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import model.Buku;
 
 /**
@@ -12,25 +14,41 @@ import model.Buku;
  */
 public class PerpustakaanService {
 
-    // TODO 1: tentukan bagaimana layanan ini menyimpan koleksi dan anggota.
-    //         Agregasi atau komposisi? Tuliskan alasannya di analisis.md,
-    //         lalu wujudkan keputusan itu di sini.
+    private final Map<String, Buku> koleksi = new LinkedHashMap<>();
 
     public void tambahKoleksi(Buku buku) {
-        // TODO 2
+        if (buku == null) {
+            throw new IllegalArgumentException("Buku tidak boleh null");
+        }
+        koleksi.put(buku.getNomorInduk(), buku);
     }
 
     public Buku cariKoleksi(String nomorInduk) {
-        // TODO 3
-        return null;
+        return koleksi.get(nomorInduk);
     }
 
     public void pinjam(String nomorAnggota, String nomorInduk) {
-        // TODO 4: terapkan aturan bisnis dari deskripsi-kebutuhan.md.
-        //         Aturan lengkapnya akan disempurnakan pada sesi 10.
+        if (nomorAnggota == null || nomorAnggota.isBlank()) {
+            throw new IllegalArgumentException("Nomor anggota tidak boleh kosong");
+        }
+        Buku buku = cariKoleksi(nomorInduk);
+        if (buku == null) {
+            throw new IllegalArgumentException("Koleksi tidak ditemukan: " + nomorInduk);
+        }
+        if (!buku.tersedia()) {
+            throw new IllegalStateException("Koleksi sedang tidak tersedia: " + nomorInduk);
+        }
+        buku.kurangiStok();
     }
 
     public void kembalikan(String nomorAnggota, String nomorInduk) {
-        // TODO 5
+        if (nomorAnggota == null || nomorAnggota.isBlank()) {
+            throw new IllegalArgumentException("Nomor anggota tidak boleh kosong");
+        }
+        Buku buku = cariKoleksi(nomorInduk);
+        if (buku == null) {
+            throw new IllegalArgumentException("Koleksi tidak ditemukan: " + nomorInduk);
+        }
+        buku.tambahStok();
     }
 }
