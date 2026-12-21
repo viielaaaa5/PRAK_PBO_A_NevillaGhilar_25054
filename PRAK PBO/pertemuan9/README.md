@@ -95,9 +95,8 @@ mvn compile exec:java
 
 
 **Sesudah perbaikan**
-
-<img width="640" height="216" alt="2" src="https://github.com/user-attachments/assets/1c726e38-ced1-4226-9522-338314df5ea9" />
 <img width="1066" height="799" alt="1" src="https://github.com/user-attachments/assets/600227c0-8b0b-4eab-bf0c-d5a06b555a07" />
+<img width="640" height="216" alt="2" src="https://github.com/user-attachments/assets/1c726e38-ced1-4226-9522-338314df5ea9" />
 
 ## 5. Kesimpulan
 
