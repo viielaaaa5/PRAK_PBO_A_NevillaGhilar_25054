@@ -111,14 +111,14 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sebelum perbaikan**
 
-![UML sebelum perbaikan](screenshots/uml-before.png)
+<img width="732" height="507" alt="CLASS DIAGRAM SEBELUM" src="https://github.com/user-attachments/assets/d1758ad2-b34a-4245-b59a-cb5828c08189" />
+
 
 Pada diagram UML awal, relasi antara `Koleksi` dan `Bab` keliru digambarkan sebagai pewarisan (`Koleksi <|-- Bab`), padahal `Bab` bukan sejenis `Koleksi`. Selain itu, class turunan (`Buku`, `Majalah`, `Skripsi`), `Anggota`, `Peminjaman`, `Jurusan`, `Mahasiswa`, enum, dan relasi lintas paket dengan `PerpustakaanService` belum terpetakan.
 
 **Sesudah perbaikan**
 
-![Uploading CLASS DIAGRAM.jpg…]()
-
+<img width="1437" height="804" alt="CLASS DIAGRAM" src="https://github.com/user-attachments/assets/003eae14-0645-43a7-81bd-ce18cbfd9b58" />
 
 Pada diagram UML setelah perbaikan, seluruh relasi telah disesuaikan dengan kebutuhan sistem:
 
