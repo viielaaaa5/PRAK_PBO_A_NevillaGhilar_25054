@@ -42,7 +42,7 @@ PRAK_PBO_A_NevillaGhilar_25054/
 | 9 | Package, Namespace, dan Build Tool | [Pertemuan 9](PRAK%20PBO/pertemuan9/README.md) | [Starter Pertemuan 9](Materi%26Code%20Sebelumnya/pertemuan09) |
 | 10 | Exception Handling dan Pemrograman Defensif | [Pertemuan 10](PRAK%20PBO/pertemuan10/README.md) | [Starter Pertemuan 10](Materi%26Code%20Sebelumnya/pertemuan10) |
 | 11 | Collections, Generics, dan Operasi Fungsional | [Pertemuan 11](PRAK%20PBO/pertemuan11/README.md) | [Starter Pertemuan 11](Materi%26Code%20Sebelumnya/pertemuan11) |
-| 12 | Prinsip SOLID & Design Pattern (Repository, Strategy, Factory, DI) | [Pertemuan 12](PRAK%20PBO/pertemuan12/README.md) | *(Menggunakan `LibraryServiceKotor` di dalam `pertemuan12`)* |
+| 12 | Prinsip SOLID & Design Pattern (Repository, Strategy, Factory, DI) | [Pertemuan 12](PRAK%20PBO/pertemuan12/README.md) |—|
 | 13 | Menelusuri dan Memodifikasi Aplikasi Laravel 13 (REST API) | [Pertemuan 13](PRAK%20PBO/pertemuan13/README.md) | [Starter Pertemuan 13](Materi%26Code%20Sebelumnya/pertemuan13) |
 
 ---
