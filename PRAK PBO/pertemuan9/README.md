@@ -4,9 +4,7 @@
 |---|---|
 | Nama | Nevilla Ghilar Apryanti |
 | NPM | 4525210054 |
-| Kelas | PBO A <img width="640" height="216" alt="2" src="https://github.com/user-attachments/assets/5da9c611-0a37-40d9-872e-bfa5457a5aa6" />
-<img width="1066" height="799" alt="1" src="https://github.com/user-attachments/assets/8826d778-dc62-41ec-b286-29925c960ac2" />
-|
+| Kelas | PBO A |
 | Mata Kuliah | Pemrograman Berorientasi Objek |
 | Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
 
