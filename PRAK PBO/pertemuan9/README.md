@@ -4,7 +4,9 @@
 |---|---|
 | Nama | Nevilla Ghilar Apryanti |
 | NPM | 4525210054 |
-| Kelas | PBO A 2025/2026 |
+| Kelas | PBO A <img width="640" height="216" alt="2" src="https://github.com/user-attachments/assets/5da9c611-0a37-40d9-872e-bfa5457a5aa6" />
+<img width="1066" height="799" alt="1" src="https://github.com/user-attachments/assets/8826d778-dc62-41ec-b286-29925c960ac2" />
+|
 | Mata Kuliah | Pemrograman Berorientasi Objek |
 | Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
 
@@ -93,11 +95,11 @@ mvn compile exec:java
 
 **Sebelum perbaikan**
 
-![Output Java sebelum perbaikan](screenshots/java-before.png)
 
 **Sesudah perbaikan**
 
-![Output Java setelah perbaikan](screenshots/java-after.png)
+<img width="640" height="216" alt="2" src="https://github.com/user-attachments/assets/1c726e38-ced1-4226-9522-338314df5ea9" />
+<img width="1066" height="799" alt="1" src="https://github.com/user-attachments/assets/600227c0-8b0b-4eab-bf0c-d5a06b555a07" />
 
 ## 5. Kesimpulan
 
