@@ -1,4 +1,4 @@
-# Laporan Praktikum 10: Exception Handling dan Pemrograman Defensif (Java & PHP)
+# Laporan Praktikum 10: Exception Handling dan Pemrograman Defensif
 
 | Keterangan | Detail |
 |---|---|
