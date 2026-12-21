@@ -1,146 +1,106 @@
-# Praktikum 09 — Maven, Package, dan Dependensi Eksternal
+# Laporan Praktikum 09: Package, Build Tool Maven, dan Dependensi Eksternal (Java)
 
-**Nama:** Muhamad Rasha Zein
-**NPM:** 4525210042
-**Kelas:** PBO A 2025/2026
-**Dosen Pengampu:** Adi Wahyu Pribadi, S.Si., M.Kom
+| Keterangan | Detail |
+|---|---|
+| Nama | Nevilla Ghilar Apryanti |
+| NPM | 4525210054 |
+| Kelas | PBO A 2025/2026 |
+| Mata Kuliah | Pemrograman Berorientasi Objek |
+| Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
 
-Praktikum ini membangun Sistem Perpustakaan dengan struktur Maven (`src/main/java`), dibagi ke package `model`, `service`, dan `util`, serta memakai pustaka eksternal `ascii-table` yang dikelola melalui `pom.xml` untuk menampilkan tabel di terminal.
+## 1. Ringkasan Soal
 
-## Menjalankan program
+Praktikum 9 membahas penataan proyek Sistem Perpustakaan Universitas Pancasila menjadi proyek Maven yang terstruktur menggunakan konvensi package domain terbalik serta pengelolaan dependensi eksternal.
 
-Pastikan JDK 21 dan Maven sudah terpasang. Dari folder `prak09`, jalankan:
+Ketentuan dan implementasi yang diterapkan meliputi:
 
-```bash
-mvn clean compile exec:java
+- Mengatur struktur direktori baku Maven (`src/main/java/...`) dengan package `id.ac.univpancasila.perpustakaan` dan sub-package `model`, `service`, serta `util`.
+- Melengkapi `pom.xml` dengan koordinat proyek (`id.ac.univpancasila:perpustakaan-prak09:1.0-SNAPSHOT`), target kompilasi Java 21 (`maven.compiler.release`), `maven-compiler-plugin`, dan `exec-maven-plugin` (`mainClass: id.ac.univpancasila.perpustakaan.App`).
+- Menambahkan dan menggunakan dependensi eksternal `com.github.freva:ascii-table:1.8.0` (`AsciiTable`) untuk menampilkan tabel daftar koleksi buku dan daftar transaksi peminjaman secara rapi di terminal.
+- Menerapkan model domain `Buku` (beserta nested class `Bab` untuk komposisi), `Anggota`, dan `Peminjaman`.
+- Menerapkan lapisan layanan `PerpustakaanService` dengan pengelolaan koleksi, pendaftaran anggota, batas maksimal 3 peminjaman aktif per anggota, pengembalian, serta perhitungan denda keterlambatan (Mahasiswa Rp1.000/hari, Dosen Rp500/hari, lainnya bebas denda).
+- Menyediakan class utilitas `Format` untuk pemformatan tanggal (`dd MMMM yyyy`) dan mata uang Rupiah dengan locale Indonesia.
+
+## 2. Konfigurasi Maven (`pom.xml`)
+
+File `pom.xml` digunakan untuk mendefinisikan identitas proyek, versi Java, dependensi eksternal, dan plugin build/eksekusi. Konfigurasi yang diterapkan mencakup koordinat proyek `id.ac.univpancasila:perpustakaan-prak09:1.0-SNAPSHOT`, kompilasi Java 21, dependensi `com.github.freva:ascii-table:1.8.0`, plugin `maven-compiler-plugin` versi `3.13.0`, serta `exec-maven-plugin` versi `3.5.0` dengan kelas utama `id.ac.univpancasila.perpustakaan.App`.
+
+**Kode setelah perbaikan:**
+
+[pom.xml](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/pom.xml)
+
+## 3. Implementasi Java
+
+Implementasi Java terdiri atas enam file di dalam `pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/`, yang dipisahkan berdasarkan lapisan `model`, `service`, `util`, dan titik masuk utama `App.java`.
+
+### A. File `model/Buku.java`
+
+File ini berisi class `Buku` dan nested class `Buku.Bab` yang menerapkan relasi **komposisi**. Constructor `Bab` dibuat `private` sehingga hanya dapat dibuat di dalam `Buku` melalui `tambahBab(int nomor, String judulBab)`. Class ini juga memvalidasi jumlah eksemplar tidak boleh negatif, mengembalikan salinan tak-berubah pada `getBab()` dengan `List.copyOf(bab)`, serta mengelola stok (`tersedia`, `kurangiStok`, dan `tambahStok`).
+
+**Kode setelah perbaikan:**
+
+[Buku.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/model/Buku.java)
+
+### B. File `model/Anggota.java`
+
+File ini berisi class `Anggota` yang menyimpan `nomorAnggota`, `nama`, dan `jenisKeanggotaan` dengan atribut `final` serta validasi agar nomor anggota dan nama tidak boleh kosong atau hanya berisi spasi.
+
+**Kode setelah perbaikan:**
+
+[Anggota.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/model/Anggota.java)
+
+### C. File `model/Peminjaman.java`
+
+File ini mencatat transaksi peminjaman buku oleh anggota, meliputi `idPeminjaman`, `anggota`, `buku`, `tanggalPinjam`, `tanggalJatuhTempo` (otomatis dihitung dari `tanggalPinjam.plusDays(lamaHari)`), serta `tanggalKembali` beserta method `sudahKembali()`. Constructor memvalidasi agar ID peminjaman tidak kosong dan objek `anggota` serta `buku` tidak `null`.
+
+**Kode setelah perbaikan:**
+
+[Peminjaman.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/model/Peminjaman.java)
+
+### D. File `service/PerpustakaanService.java`
+
+File ini berfungsi sebagai lapisan layanan untuk mengelola daftar koleksi buku, anggota, dan transaksi peminjaman. Method yang disediakan meliputi `tambahKoleksi`, `cariKoleksi`, `daftarkanAnggota`, `cariAnggota`, `pinjam` (mengecek keberadaan anggota/buku, ketersediaan stok, dan batas maksimal 3 pinjaman aktif), `kembalikan` (memperbarui tanggal kembali dan menambah stok), serta `hitungDenda` berdasarkan keterlambatan dan jenis keanggotaan.
+
+**Kode setelah perbaikan:**
+
+[PerpustakaanService.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/service/PerpustakaanService.java)
+
+### E. File `util/Format.java`
+
+File ini berisi class utilitas `Format` dengan constructor privat untuk mencegah instansiasi. Method yang tersedia adalah `formatRupiah(long nominal)` dan `formatTanggal(LocalDate tanggal)` dengan pola `dd MMMM yyyy` menggunakan locale Indonesia (`Locale.of("id", "ID")`).
+
+**Kode setelah perbaikan:**
+
+[Format.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/util/Format.java)
+
+### F. File `App.java`
+
+File ini merupakan titik masuk utama aplikasi yang mensimulasikan penambahan koleksi buku beserta bab, pendaftaran anggota, peminjaman dan pengembalian terlambat, perhitungan denda keterlambatan, serta pencetakan tabel daftar koleksi buku dan transaksi peminjaman menggunakan `AsciiTable`.
+
+**Kode setelah perbaikan:**
+
+[App.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan9/src/main/java/id/ac/univpancasila/perpustakaan/App.java)
+
+## 4. Bukti Eksekusi
+
+### A. Eksekusi Java (Maven)
+
+Perintah untuk menjalankan program dari folder `pertemuan9`:
+
+```powershell
+mvn compile exec:java
 ```
 
-Maven akan mengambil dependency `ascii-table` yang tercantum di `pom.xml`, mengompilasi source, lalu menjalankan `App`.
+**Sebelum perbaikan**
 
-## File Anggota.java
+![Output Java sebelum perbaikan](screenshots/java-before.png)
 
-### Sebelum
+**Sesudah perbaikan**
 
-[Lihat kode Anggota.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-anggota.png).
+![Output Java setelah perbaikan](screenshots/java-after.png)
 
-![Anggota.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-anggota.png)
+## 5. Kesimpulan
 
-**Masalah:** baris pertama masih tertulis `package main.java.id.ac.univpancasila.perpustakaan.model;`. Pada struktur Maven, `src/main/java` adalah *source root*, jadi `main.java` tidak boleh ikut menjadi nama package. Akibatnya `App` dan `PerpustakaanService`, yang meng-import `id.ac.univpancasila.perpustakaan.model.Anggota`, tidak menemukan kelasnya.
+Berdasarkan praktikum yang telah dilakukan, penerapan struktur proyek baku Maven dan konvensi package domain terbalik (`id.ac.univpancasila.perpustakaan`) membuat kode Sistem Perpustakaan menjadi lebih rapi, terorganisasi, dan mudah dikembangkan dengan pemisahan lapisan `model`, `service`, dan `util`.
 
-### Setelah
-
-[Lihat kode Anggota.java setelah](src/main/java/id/ac/univpancasila/perpustakaan/model/Anggota.java) ([screenshot](../../ss-codingan-sesudah/java/pert-java-09-anggota%2011.42.05.png)).
-
-![Anggota.java setelah](../../ss-codingan-sesudah/java/pert-java-09-anggota%2011.42.05.png)
-
-Package diganti menjadi `id.ac.univpancasila.perpustakaan.model`. Isi kelas tidak berubah: semua atribut `final` (immutable), dan konstruktor menolak nomor anggota atau nama yang kosong.
-
-## File Buku.java
-
-### Sebelum
-
-[Lihat kode Buku.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-buku.png).
-
-![Buku.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-buku.png)
-
-**Masalah:** sama seperti `Anggota.java`, deklarasi package masih memakai awalan `main.java`.
-
-### Setelah
-
-[Lihat kode Buku.java setelah](src/main/java/id/ac/univpancasila/perpustakaan/model/Buku.java) ([screenshot](../../ss-codingan-sesudah/java/pert-java-09-buku%2011.42.05.png)).
-
-![Buku.java setelah](../../ss-codingan-sesudah/java/pert-java-09-buku%2011.42.05.png)
-
-Package diperbaiki. `Buku` menerapkan relasi komposisi dengan `Bab` (nested class `private` constructor, sehingga bab hanya bisa dibuat lewat `tambahBab`). Stok tidak boleh negatif, `kurangiStok()` melempar exception saat stok habis, dan `getBab()` mengembalikan salinan yang tidak bisa diubah.
-
-## File Peminjaman.java
-
-### Sebelum
-
-[Lihat kode Peminjaman.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-peminjaman.png).
-
-![Peminjaman.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-peminjaman.png)
-
-**Masalah:** deklarasi package yang sama, masih diawali `main.java`.
-
-### Setelah
-
-[Lihat kode Peminjaman.java setelah](src/main/java/id/ac/univpancasila/perpustakaan/model/Peminjaman.java) ([screenshot](../../ss-codingan-sesudah/java/pert-java-09-peminjaman%2011.42.05.png)).
-
-![Peminjaman.java setelah](../../ss-codingan-sesudah/java/pert-java-09-peminjaman%2011.42.05.png)
-
-Package diperbaiki. Tanggal jatuh tempo dihitung otomatis dari `tanggalPinjam.plusDays(lamaHari)`, dan status pengembalian dicek lewat `sudahKembali()` (tanggal kembali tidak `null`).
-
-## File PerpustakaanService.java
-
-### Sebelum
-
-[Lihat kode PerpustakaanService.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-perpustakaanservice.png).
-
-![PerpustakaanService.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-perpustakaanservice.png)
-
-Kodenya sama persis dengan versi setelah. File ini hanya ikut gagal compile karena kelas di package `model` tidak ditemukan.
-
-### Setelah
-
-[Lihat kode PerpustakaanService.java](src/main/java/id/ac/univpancasila/perpustakaan/service/PerpustakaanService.java) ([screenshot](../../ss-codingan-sesudah/java/pert-java-09-perpustakaanservice%2011.42.05.png)).
-
-![PerpustakaanService.java](../../ss-codingan-sesudah/java/pert-java-09-perpustakaanservice%2011.42.05.png)
-
-Lapisan layanan yang mengelola koleksi, anggota, peminjaman, dan pengembalian. Saat `pinjam()`, service menolak anggota atau buku yang tidak ditemukan, stok yang habis, dan anggota yang sudah memegang 3 pinjaman aktif. Denda keterlambatan dihitung di `hitungDenda()`: Rp1.000 per hari untuk mahasiswa dan Rp500 per hari untuk dosen.
-
-## File Format.java
-
-### Sebelum
-
-[Lihat kode Format.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-format.png).
-
-![Format.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-format.png)
-
-Kodenya sama persis dengan versi setelah. File ini tidak bergantung pada package `model`, jadi tidak ikut error.
-
-### Setelah
-
-[Lihat kode Format.java](src/main/java/id/ac/univpancasila/perpustakaan/util/Format.java) ([screenshot](../../ss-codingan-sesudah/java/pert-java-09-format%2011.42.05.png)).
-
-![Format.java](../../ss-codingan-sesudah/java/pert-java-09-format%2011.42.05.png)
-
-Kelas utilitas dengan konstruktor `private` dan locale Indonesia. `formatRupiah` memformat mata uang (contoh `Rp5.000,00`), sedangkan `formatTanggal` memformat tanggal ke `dd MMMM yyyy` dan mengembalikan `-` jika tanggalnya `null`.
-
-## File App.java
-
-### Sebelum
-
-[Lihat kode App.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-app.png).
-
-![App.java sebelum](../../ss-codingan-sebelum/java/pert-java-09-app.png)
-
-Kodenya sama persis dengan versi setelah. `App` ikut gagal compile karena meng-import kelas dari package `model` yang belum ditemukan.
-
-### Setelah
-
-[Lihat kode App.java](src/main/java/id/ac/univpancasila/perpustakaan/App.java) ([screenshot](../../ss-codingan-sesudah/java/pert-java-09-app%2011.42.05.png)).
-
-![App.java](../../ss-codingan-sesudah/java/pert-java-09-app%2011.42.05.png)
-
-`App` menambahkan 3 buku beserta babnya, mendaftarkan 3 anggota, mensimulasikan 2 peminjaman pada 20 Oktober 2026, lalu mengembalikan peminjaman pertama 5 hari setelah jatuh tempo. Tabel koleksi dan tabel transaksi dicetak dengan `AsciiTable.getTable(...)`, diikuti rincian denda.
-
-## Hasil keseluruhan
-
-### Sebelum
-
-Perintah compile gagal dengan 43 error, semuanya berasal dari package `model` yang tidak ditemukan.
-
-![Hasil compile sebelum](../../ssan-sebelum/images-java/pert-java-09-compile-error.png)
-
-### Setelah
-
-Setelah package pada tiga file model diperbaiki, compile berhasil dan program berjalan.
-
-![Hasil run setelah](../../ssan-setelah/ssan-java-setelah/pert-java-09-hasil-run.png)
-
-Penjelasan keluaran:
-
-- **Tabel koleksi:** stok `B-001` tetap 4 karena bukunya sudah dikembalikan. Stok `B-003` menjadi 0 karena masih dipinjam Dr. Hendra Gunawan.
-- **Tabel transaksi:** `PJ-001` sudah kembali pada 08 November 2026, sedangkan `PJ-002` berstatus `MASIH DIPINJAM`.
-- **Denda:** jatuh tempo 03 November 2026 dan dikembalikan 08 November 2026, jadi terlambat 5 hari. Siti Aisyah (Mahasiswa) dikenai 5 × Rp1.000 = **Rp5.000,00**.
+Melalui praktikum ini, saya memahami cara mengonfigurasi `pom.xml`, mengelola plugin build/eksekusi Maven, serta mengintegrasikan dependensi eksternal (`ascii-table`) agar keluaran aplikasi di terminal lebih informatif dan mudah dibaca.

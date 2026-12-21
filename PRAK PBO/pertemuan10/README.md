@@ -1,167 +1,121 @@
-# Praktikum Sesi 10 — Exception Handling dan Pemrograman Defensif
+# Laporan Praktikum 10: Exception Handling dan Pemrograman Defensif (Java & PHP)
 
-**Sub-CPMK-P7 — Mahasiswa mampu menerapkan exception handling dan menulis unit test dasar. (P3) — bagian exception.**
-
-**Keterkaitan teori:** Pertemuan 10 — Exception Handling dan Pemrograman Defensif  
-**Durasi:** 170 menit (1 SKS praktikum) · **Bobot:** 5% dari nilai praktikum  
-**Bahasa:** Java 25 dan PHP 8.4+
-
-> Versi cetak modul ini: [`Modul-Praktikum-10-exception-handling-dan-pemrograman-defensif.docx`](Modul-Praktikum-10-exception-handling-dan-pemrograman-defensif.docx). Kerangka kode: [`starter/`](starter/).
-
----
-
-## A. Tujuan sesi
-
-1. Membuat hierarki custom exception yang membawa data, bukan hanya pesan.
-2. Mengganti percabangan bersarang dengan guard clause.
-3. Membuat program tetap berjalan wajar untuk seluruh masukan pengguna yang salah.
-4. Menyusun daftar skenario kegagalan sebagai dasar pengujian pada sesi 11.
-
-## B. Alat dan bahan
-
-- Proyek Maven dan Composer hasil sesi 9.
-
-## C. Berkas starter
-
-Salin ke folder tugas Anda; **jangan** menyunting berkas aslinya. Setiap komentar `TODO` harus Anda lengkapi sendiri — kode yang disalin dari sumber lain akan terlihat pada sesi demo.
-
-| Berkas | Keterangan |
+| Keterangan | Detail |
 |---|---|
-| `starter/java/exception/` | Kerangka PerpustakaanException dan empat turunannya, dengan TODO. |
-| `starter/java/LibraryServiceKotor.java` | Versi dengan if bersarang empat tingkat — harus Anda refaktor. |
-| `starter/php/exceptions.php` | Kerangka exception PHP dengan TODO. |
-| `starter/php/LibraryServiceKotor.php` | Padanan PHP yang harus direfaktor. |
-| `starter/skenario-uji.md` | Tabel kosong yang harus Anda isi dengan minimal 10 skenario. |
+| Nama | Nevilla Ghilar Apryanti |
+| NPM | 4525210054 |
+| Kelas | PBO A 2025/2026 |
+| Mata Kuliah | Pemrograman Berorientasi Objek |
+| Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
 
-## D. Langkah kerja
+## 1. Ringkasan Soal
 
-Kerjakan berurutan. Jangan melanjutkan ke langkah berikutnya sebelum checkpoint terpenuhi.
+Praktikum 10 membahas penerapan *exception handling* dan pemrograman defensif pada Sistem Perpustakaan menggunakan Java dan PHP, mulai dari pembuatan *custom exception* yang membawa data, refactoring percabangan bersarang menjadi *guard clause*, validasi masukan pengguna, hingga penutupan berkas secara aman.
 
-### Langkah 1 — Membangun hierarki exception
+Ketentuan dan implementasi yang diterapkan meliputi:
 
-- Salin starter exception/ ke proyek Maven Anda, pada package id.ac.univpancasila.perpustakaan.exception.
-- Lengkapi PerpustakaanException sebagai induk abstrak, lalu empat turunannya:
-  • BukuTidakDitemukanException — membawa isbn
-  • AnggotaTidakDitemukanException — membawa idAnggota
-  • BukuSedangDipinjamException — membawa isbn dan judul
-  • BatasPinjamTerlampauiException — membawa idAnggota dan batas
-- Setiap exception WAJIB menyimpan datanya sebagai atribut, bukan hanya menyusun pesan teks. Ini yang membedakannya dari exception biasa dan yang akan dipakai pada sesi 13–14.
+- Hierarki *custom exception* berinduk abstrak `PerpustakaanException` (turunan `RuntimeException`) beserta empat turunannya yang menyimpan data penyebab kegagalan: `BukuTidakDitemukanException` (`isbn`), `AnggotaTidakDitemukanException` (`idAnggota`), `BukuSedangDipinjamException` (`isbn`, `judul`), dan `BatasPinjamTerlampauiException` (`idAnggota`, `batas`).
+- Refactoring method `pinjam()` yang bersarang empat tingkat pada `LibraryServiceKotor` menjadi pola **guard clause** pada `LibraryService` dengan batas pinjam 3 buku.
+- Penanganan seluruh kegagalan domain dalam satu blok `catch (PerpustakaanException e)` beserta pengambilan data spesifik dari tiap exception.
+- Validasi input konsol secara defensif di Java (pilihan menu tidak valid, input kosong, huruf saat diminta angka, dan jumlah eksemplar `<= 0`) agar program tidak berhenti karena *stack trace*.
+- Ekspor daftar buku ke berkas `laporan_buku.txt` menggunakan `try-with-resources` di Java dan blok `finally` di PHP.
 
-> **Checkpoint —** Setiap kelas exception punya minimal satu getter yang mengembalikan data penyebab kegagalan.
+## 2. Implementasi Java
 
-### Langkah 2 — Merefaktor if bersarang menjadi guard clause
+Implementasi Java berupa proyek Maven di folder `pertemuan10/src/starter/java/` ([`pom.xml`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/pom.xml)) dengan struktur package `id.ac.univpancasila.perpustakaan` yang terdiri atas `exception/`, `service/`, dan `Main.java`.
 
-- Buka LibraryServiceKotor. Method pinjam() di dalamnya bersarang empat tingkat.
-- Refaktor menjadi guard clause: periksa yang salah lebih dulu dan lempar exception, sehingga logika utama tetap rata di kiri.
-- Simpan hasilnya sebagai LibraryService (nama tanpa "Kotor"). JANGAN hapus berkas aslinya — keduanya dipakai saat demo.
+### A. Hierarki Exception (`exception/`)
 
-> **Checkpoint —** Method pinjam() versi baru tidak punya blok if yang bersarang lebih dari satu tingkat.
+Folder ini berisi class abstrak `PerpustakaanException` sebagai induk seluruh exception domain dan empat class turunannya (`AnggotaTidakDitemukanException`, `BatasPinjamTerlampauiException`, `BukuSedangDipinjamException`, dan `BukuTidakDitemukanException`). Setiap exception menyimpan data penyebab kegagalan dalam atribut privat beserta method getter.
 
-### Langkah 3 — Menangani masukan pengguna yang salah
+**Kode setelah perbaikan:**
 
-- Tambahkan antarmuka konsol sederhana yang meminta ISBN dan ID anggota dari pengguna.
-- Program harus tetap berjalan wajar untuk: huruf saat diminta angka, masukan kosong, ISBN yang tidak ada, ID anggota yang tidak terdaftar, dan angka negatif.
-- Program TIDAK BOLEH berhenti karena stack trace. Setiap kegagalan harus menghasilkan pesan yang bisa dibaca pengguna.
+[Folder `exception/`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/exception)
 
-**Terminal**
+### B. File `LibraryServiceKotor.java` & `LibraryService.java`
 
-```bash
-mvn clean compile
-mvn exec:java -Dexec.mainClass=id.ac.univpancasila.perpustakaan.App
-```
+`LibraryServiceKotor.java` menyimpan implementasi awal method `pinjam()` dengan `if` bersarang empat tingkat yang hanya mengembalikan `false` tanpa alasan kegagalan. Pada `LibraryService.java`, alur tersebut direfaktor menggunakan *guard clause* sehingga setiap kondisi salah langsung melempar *custom exception* yang sesuai dan logika utama peminjaman tetap rata di kiri.
 
-> **Checkpoint —** Anda dapat mengetik masukan sembarang selama satu menit tanpa program berhenti mendadak.
+**Kode sebelum perbaikan:**
 
-### Langkah 4 — Menangkap seluruh kegagalan domain dengan satu catch
+[LibraryServiceKotor.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/LibraryServiceKotor.java)
 
-- Di App, tambahkan satu blok catch (PerpustakaanException e) yang menangani seluruh kegagalan domain sekaligus.
-- Di dalamnya, gunakan pemeriksaan tipe untuk mengambil data spesifik dari exception tertentu — misalnya isbn dari BukuTidakDitemukanException.
-- Inilah pola yang akan Anda temukan lagi pada sesi 13 (Laravel) dan sesi 14 (Spring) ketika exception diubah menjadi respons HTTP.
+**Kode setelah perbaikan:**
 
-> **Checkpoint —** Satu blok catch menangani empat jenis kegagalan berbeda dengan pesan yang tetap spesifik.
+[LibraryService.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/LibraryService.java)
 
-### Langkah 5 — try-with-resources dan padanannya di PHP
+### C. File `PerpustakaanService.java`
 
-- Tambahkan fitur ekspor daftar buku ke berkas teks.
-- Di Java, gunakan try-with-resources sehingga berkas tertutup otomatis meski terjadi exception.
-- Di PHP, tulis penutupan berkas secara manual di blok finally — PHP tidak punya try-with-resources.
-- Buktikan: lempar exception di tengah penulisan, lalu pastikan berkas tetap tertutup.
+File ini menangani interaksi konsol secara defensif melalui method `tambahAnggota`, `tambahBuku`, dan `pinjamBuku`. Validasi dilakukan terhadap input kosong, angka tidak valid (`NumberFormatException`), serta jumlah eksemplar kurang dari atau sama dengan nol. Seluruh kegagalan domain ditangkap oleh satu blok `catch (PerpustakaanException e)` yang menampilkan detail spesifik dari tiap jenis exception.
 
-> **Checkpoint —** Berkas tetap tertutup meskipun exception terjadi di tengah proses penulisan.
+**Kode setelah perbaikan:**
 
-### Langkah 6 — Menyusun daftar skenario kegagalan
+[PerpustakaanService.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/service/PerpustakaanService.java)
 
-- Lengkapi sesi-10/skenario-uji.md dengan MINIMAL 10 skenario. Untuk setiap skenario tuliskan: masukan, kegagalan yang diharapkan, jenis exception, dan pesan yang ditampilkan.
-- Daftar ini menjadi bahan langsung untuk unit test pada sesi 11. Susun dengan serius — Anda sendiri yang akan memakainya pekan depan.
+### D. File `Main.java`
 
-> **Checkpoint —** skenario-uji.md memuat 10 baris lengkap, dan setiap skenario benar-benar sudah Anda coba jalankan.
+File ini merupakan titik masuk program yang menyediakan menu interaktif (`0`–`3`) untuk menambah buku, menambah anggota, dan meminjam buku. Saat pengguna memilih keluar, method `eksporLaporan()` mengekspor daftar buku ke berkas `laporan_buku.txt` menggunakan `try-with-resources` (`PrintWriter` dan `FileWriter`) sehingga berkas tertutup otomatis meskipun terjadi `IOException`.
 
-## E. Latihan mandiri di lab
+**Kode setelah perbaikan:**
 
-_Dikerjakan bila langkah kerja selesai lebih awal. Tidak wajib, tetapi menambah nilai pada aspek penerapan konsep._
+[Main.java](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/java/src/main/java/id/ac/univpancasila/perpustakaan/Main.java)
 
-1. Ubah BukuTidakDitemukanException dari unchecked menjadi checked exception. Catat berapa berkas yang harus ikut disunting. Diskusikan: sepadankah?
-2. Buat satu blok catch kosong dengan sengaja, lalu jalankan skenario yang gagal. Amati bahwa kegagalannya hilang tanpa jejak. Kembalikan, dan tuliskan pengalaman itu di skenario-uji.md.
+## 3. Implementasi PHP
 
-## F. Tugas rumah
+Implementasi PHP menggunakan proyek Composer dengan autoloading PSR-4 di folder `pertemuan10/src/starter/PHP/` ([`composer.json`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/composer.json)), yang terdiri atas `src/Exception/`, `src/Service/`, dan `Main.php`.
 
-1. TUGAS 3 (mata kuliah teori) dikerjakan bersama sesi ini: penanganan kesalahan lengkap pada Sistem Perpustakaan.
-2. Tambahkan pencatatan (logging) sederhana: setiap exception yang tertangkap dicatat ke berkas log dengan waktu, jenis, dan data penyebabnya.
+### A. Hierarki Exception (`src/Exception/`)
 
-## G. Luaran yang dikumpulkan
+Folder ini berisi class abstrak `PerpustakaanException` beserta empat turunannya (`AnggotaTidakDitemukanException`, `BatasPinjamTerlampauiException`, `BukuSedangDipinjamException`, dan `BukuTidakDitemukanException`) yang membawa data penyebab kegagalan sesuai padanan Java.
 
-Seluruh luaran diserahkan melalui repositori Git pribadi Anda, dengan riwayat commit yang menunjukkan proses pengerjaan — bukan satu commit tunggal di akhir.
+**Kode setelah perbaikan:**
 
-| Berkas / folder | Keterangan |
-|---|---|
-| `src/.../exception/` | Empat custom exception yang membawa data, di kedua proyek. |
-| `LibraryServiceKotor dan LibraryService` | Versi sebelum dan sesudah refactoring guard clause. |
-| `sesi-10/skenario-uji.md` | Minimal 10 skenario kegagalan yang sudah diuji. |
-| `Berkas log` | Bukti pencatatan exception. |
+[`Folder src/Exception/`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Exception)
 
-## H. Rubrik penilaian sesi ini
+### B. File `LibraryServiceKotor.php` & `LibraryService.php`
 
-| Aspek | Bobot | Kriteria |
-|---|---|---|
-| Kebenaran fungsional | 35% | Seluruh perintah pada langkah kerja berjalan dan menghasilkan keluaran yang diminta. |
-| Penerapan konsep sesi ini | 30% | Konsep yang menjadi Sub-CPMK sesi ini diterapkan dengan tepat, bukan sekadar membuat program berjalan. |
-| Keterbacaan dan konvensi | 10% | Penamaan bermakna, format konsisten, komentar seperlunya, riwayat commit wajar. |
-| Demo dan pertanyaan lisan | 25% | Mampu menjelaskan setiap baris kode sendiri dan menjawab pertanyaan demo. MENGGUGURKAN: tanpa demo, tugas tidak dinilai. |
+`LibraryServiceKotor.php` berisi versi awal method `pinjam()` dengan `if` bersarang empat tingkat, sedangkan `LibraryService.php` menerapkan refactoring *guard clause* yang langsung melempar *custom exception* untuk tiap kondisi tidak valid.
 
-## I. Pertanyaan demo
+**Kode sebelum perbaikan:**
 
-> Pertanyaan berikut akan diajukan saat Anda mendemokan pekerjaan sesi ini. Daftar ini sengaja dibuka agar Anda mempersiapkan **pemahaman**, bukan hafalan. Anda boleh memakai alat bantu apa pun saat mengerjakan — tetapi kode yang tidak dapat Anda jelaskan sendiri tidak dinilai.
+[`LibraryServiceKotor.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Service/LibraryServiceKotor.php)
 
-1. Tunjukkan satu exception Anda. Data apa yang ia bawa selain pesan teks? Untuk apa data itu nanti?
-2. Bandingkan LibraryServiceKotor dan LibraryService. Berapa tingkat kedalaman if pada masing-masing?
-3. Saya ketik huruf saat program meminta angka. Tunjukkan apa yang terjadi, lalu tunjuk baris yang menanganinya.
-4. Mengapa Anda memilih membuat exception ini unchecked dan bukan checked?
-5. Pada blok catch (PerpustakaanException e), bagaimana Anda tetap bisa mengambil isbn yang spesifik?
-6. Saya lempar exception di tengah penulisan berkas. Apakah berkasnya tertutup? Buktikan.
-7. Apa yang salah dengan menulis catch (Exception e) { } kosong? Apa yang terjadi pada sistem yang memakainya?
+**Kode setelah perbaikan:**
 
-## J. Kesalahan yang sering terjadi
+[`LibraryService.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/src/Service/LibraryService.php)
 
-| Gejala | Penyebab yang lazim | Cara memperbaiki |
-|---|---|---|
-| Exception dibuat tetapi tidak menyimpan data | Hanya memanggil super(pesan) tanpa atribut. | Tambahkan atribut privat dan getter. Pesan teks tidak bisa diurai kembali menjadi data. |
-| Program berhenti dengan stack trace saat masukan salah | Exception dari pembacaan masukan belum ditangani. | Bungkus pembacaan masukan dengan try-catch, dan minta masukan ulang alih-alih menghentikan program. |
-| catch (Exception e) menangkap terlalu banyak | Blok catch terlalu umum sehingga menelan kesalahan pemrograman. | Tangkap tipe yang spesifik. Jika perlu penanganan umum, taruh di lapisan paling luar saja. |
-| Guard clause tetap bersarang | Refactoring dilakukan setengah jalan. | Setiap pemeriksaan harus diakhiri throw atau return, sehingga tidak perlu else. |
-| PHP: exception tidak tertangkap padahal sudah ada catch | Menangkap Exception padahal yang dilempar turunan Error (mis. TypeError). | Di PHP, Error dan Exception bersaudara di bawah Throwable. Tangkap Throwable bila memang perlu keduanya. |
+### C. File `Main.php`
 
-## Lembar verifikasi demo
+File ini menjalankan tujuh skenario percobaan peminjaman (berhasil, buku habis, buku tidak ditemukan, anggota tidak terdaftar, hingga batas pinjam terlampaui) dengan menangkap `PerpustakaanException`, kemudian memanggil fungsi `createReport()` untuk menulis `laporan_buku.txt` dan memastikan berkas ditutup secara manual di dalam blok `finally` menggunakan `fclose($fileHandle)`.
 
-Diisi oleh dosen atau asisten pada saat demo. Tugas tanpa lembar terverifikasi tidak dinilai.
+**Kode setelah perbaikan:**
 
-|  |  |
-|---|---|
-| Nama / NIM |  |
-| Tanggal demo |  |
-| Nilai sesi ini |  |
-| Catatan penguji |  |
-| Paraf penguji |  |
+[`Main.php`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan10/src/starter/PHP/Main.php)
 
----
+## 4. Bukti Eksekusi
 
-_Modul ini disusun 10 September 2026. Versi teknologi yang dirujuk (Java 25 LTS, PHP 8.4/8.5, Laravel 13, Spring Boot 4.1) diverifikasi pada tanggal tersebut dan perlu diperiksa ulang sebelum semester berjalan._
+### A. Eksekusi Java
+
+**Sebelum perbaikan**
+
+![Output Java sebelum perbaikan](screenshots/java-before.png)
+
+**Sesudah perbaikan**
+
+![Output Java setelah perbaikan](screenshots/java-after.png)
+
+### B. Eksekusi PHP
+
+**Sebelum perbaikan**
+
+![Output PHP sebelum perbaikan](screenshots/php-before.png)
+
+**Sesudah perbaikan**
+
+![Output PHP setelah perbaikan](screenshots/php-after.png)
+
+## 5. Kesimpulan
+
+Berdasarkan praktikum yang telah dilakukan, penggunaan *custom exception* yang membawa data serta refactoring *guard clause* membuat penanganan kesalahan pada Sistem Perpustakaan menjadi jauh lebih jelas, mudah dibaca, dan terstruktur di Java maupun PHP. Program juga tetap berjalan dengan wajar saat menerima masukan pengguna yang tidak valid karena seluruh kegagalan domain ditangani secara terpusat melalui `PerpustakaanException`.
+
+Melalui praktikum ini, saya memahami cara merancang hierarki exception domain, membedakan kegagalan secara spesifik dalam satu blok `catch`, serta memastikan sumber daya berkas selalu tertutup dengan aman menggunakan `try-with-resources` pada Java dan blok `finally` pada PHP.
