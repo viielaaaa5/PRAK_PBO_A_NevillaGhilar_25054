@@ -1,10 +1,10 @@
-# Laporan Praktikum 13: REST API Sistem Perpustakaan dengan Laravel (PHP)
+# Laporan Praktikum 13: Menelusuri dan Memodifikasi Aplikasi Laravel 13
 
 | Keterangan | Detail |
 |---|---|
 | Nama | Nevilla Ghilar Apryanti |
 | NPM | 4525210054 |
-| Kelas | PBO A 2025/2026 |
+| Kelas | PBO A |
 | Mata Kuliah | Pemrograman Berorientasi Objek |
 | Dosen Pengampu | Adi Wahyu Pribadi, S.Si., M.Kom. |
 
