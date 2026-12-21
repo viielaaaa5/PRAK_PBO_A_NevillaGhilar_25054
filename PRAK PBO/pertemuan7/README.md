@@ -89,7 +89,8 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sebelum perbaikan**
 
-![Output Java sebelum perbaikan](screenshots/java-before.png)
+<img width="940" height="495" alt="Pertemuan7" src="https://github.com/user-attachments/assets/9459e633-9ca8-47b9-8091-5719194d34fb" />
+
 
 **Sesudah perbaikan**
 
@@ -100,7 +101,8 @@ File ini digunakan untuk menjalankan demonstrasi pembuatan objek `Buku` beserta 
 
 **Sebelum perbaikan**
 
-![Output PHP sebelum perbaikan](screenshots/php-before.png)
+<img width="883" height="366" alt="Pertemuan7" src="https://github.com/user-attachments/assets/f1698edc-c270-4e8e-8cfa-abc517d48c9f" />
+
 
 **Sesudah perbaikan**
 
@@ -128,7 +130,7 @@ Pada diagram UML setelah perbaikan, seluruh relasi telah disesuaikan dengan kebu
 - **Asosiasi (`-->`)**: `Peminjaman "0..*" --> "1" Koleksi : meminjam`, `Koleksi --> "1" StatusKoleksi`, dan `Anggota --> "1" JenisKeanggotaan`.
 - **Dependensi (`..>`)**: `PerpustakaanService ..> Peminjaman : membuat`.
 
-File diagram: [`perpustakaan-kerangka.puml`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan7/src/uml/perpustakaan-kerangka.puml) | [`perpustakaan-class.drawio`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan7/src/uml/perpustakaan-class.drawio)
+File diagram: [`perpustakaan-kerangka.puml`](https://github.com/viielaaaa5/PRAK_PBO_A_NevillaGhilar_25054/tree/main/PRAK%20PBO/pertemuan7/src/uml/perpustakaan-kerangka.puml)
 
 ## 5. Kesimpulan
 
