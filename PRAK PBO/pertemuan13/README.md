@@ -101,17 +101,33 @@ php artisan serve
 php -d extension=mbstring -d extension=pdo_sqlite -d extension=sqlite3 -S 127.0.0.1:8000 -t public public\index.php
 ```
 
-### A. Pengujian Endpoint Buku (Postman)
+## A. Pengujian Endpoint Buku (Postman)
+### Cek daftar buku
+<img width="536" height="331" alt="image" src="https://github.com/user-attachments/assets/c3ad3b53-1f46-4f34-bcdd-f4bee7e1f375" />
 
-![Output Postman Buku](screenshots/postman-buku.png)
+### Update buku
+<img width="527" height="437" alt="image" src="https://github.com/user-attachments/assets/659fe105-6ce8-4b8a-b489-aaef84df7f4a" />
 
-### B. Pengujian Endpoint Anggota (Postman)
 
-![Output Postman Anggota](screenshots/postman-anggota.png)
+## B. Pengujian Endpoint Anggota (Postman)
+### Cek daftar anggota 
+<img width="537" height="322" alt="image" src="https://github.com/user-attachments/assets/46543030-cdf4-432d-9033-c376292e0117" />
 
-### C. Pengujian Endpoint Peminjaman Buku (Postman)
+### Update Anggota 
+<img width="541" height="429" alt="image" src="https://github.com/user-attachments/assets/0866da74-058a-4c9b-9598-7fc55d3fd944" />
 
-![Output Postman Peminjaman Buku](screenshots/postman-peminjaman.png)
+
+## C. Pengujian Endpoint Peminjaman Buku (Postman)
+### Catat peminjaman buku
+<img width="530" height="436" alt="image" src="https://github.com/user-attachments/assets/daf4f997-1e5f-49be-a014-b6a681b20ecb" />
+
+### Cek daftar peminjaman
+<img width="533" height="439" alt="image" src="https://github.com/user-attachments/assets/12fddfe6-6d78-40e5-b7aa-9f2d0f596fde" />
+
+### Pengembalian buku
+<img width="535" height="437" alt="image" src="https://github.com/user-attachments/assets/7b10c467-d067-40fd-958b-8e864d9f29c5" />
+
+
 
 ## 5. Kesimpulan
 
