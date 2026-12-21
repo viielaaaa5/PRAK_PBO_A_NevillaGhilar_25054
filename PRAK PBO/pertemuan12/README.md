@@ -117,11 +117,17 @@ Hasil pengujian: `Tests run: 12, Failures: 0, Errors: 0, Skipped: 0` (`Repositor
 
 **Sebelum perbaikan**
 
-![Output Java sebelum perbaikan](screenshots/java-before.png)
+![Output Java sebelum perbaikan](../../SS%20Sebelum/Java/Pertemuan12.jpeg)
 
 **Sesudah perbaikan**
 
-![Output Java setelah perbaikan](screenshots/java-after.png)
+![Output Java setelah perbaikan — tambah buku](../../SS%20Setelah/Java/Pertemuan12/1.jpeg)
+
+![Output Java setelah perbaikan — tambah anggota dan peminjaman buku](../../SS%20Setelah/Java/Pertemuan12/2.jpeg)
+
+![Output Java setelah perbaikan — laporan fungsional](../../SS%20Setelah/Java/Pertemuan12/3.jpeg)
+
+![Output Java setelah perbaikan — ekspor laporan dan BUILD SUCCESS](../../SS%20Setelah/Java/Pertemuan12/4.jpeg)
 
 ### B. Eksekusi PHP
 
@@ -131,13 +137,9 @@ Perintah untuk menjalankan program dari folder `pertemuan12/src/starter/PHP`:
 php main.php
 ```
 
-**Sebelum perbaikan**
-
-![Output PHP sebelum perbaikan](screenshots/php-before.png)
-
 **Sesudah perbaikan**
 
-![Output PHP setelah perbaikan](screenshots/php-after.png)
+![Output PHP setelah perbaikan](../../SS%20Setelah/PHP/Pertemuan12.jpeg)
 
 ## 5. Kesimpulan
 
